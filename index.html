@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅲ. 인공지능의 사회적 영향 · 인공지능과 윤리 단원 정리 (자동 채점)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-ring: rgba(37, 99, 235, 0.22);
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #ffffff;
+      padding: 28px 20px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22), transparent 45%),
+                  radial-gradient(circle at 12% 90%, rgba(45, 212, 191, 0.18), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 14.5px;
+      color: rgba(241, 245, 249, 0.88);
+      max-width: 720px;
+    }
+
+    /* Sticky Top Toolbar */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 220px;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 140px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Score Summary Banner */
+    .result-banner {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .result-banner.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+
+    .score-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 112px;
+      height: 112px;
+    }
+
+    .score-ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 10;
+    }
+
+    .score-ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 289;
+      stroke-dashoffset: 289;
+      transition: stroke-dashoffset 0.7s ease, stroke 0.3s ease;
+    }
+
+    .score-ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+    }
+
+    .score-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .score-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .result-info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .result-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .breakdown-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .breakdown-pill strong {
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .tag-pill.teal {
+      background: var(--accent-soft);
+      color: #0f766e;
+    }
+
+    .section-head h2 {
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-guide {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Question Items */
+    .q-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .q-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-item.is-correct {
+      border-color: var(--success);
+      background: linear-gradient(to bottom, #ffffff, #f6fef9);
+    }
+
+    .q-item.is-wrong {
+      border-color: var(--danger);
+      background: linear-gradient(to bottom, #ffffff, #fff8f8);
+    }
+
+    .q-item.is-partial {
+      border-color: var(--warning);
+      background: linear-gradient(to bottom, #ffffff, #fffdf5);
+    }
+
+    .q-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .q-body {
+      flex: 1;
+      font-size: 15.5px;
+      line-height: 1.8;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 8px;
+      vertical-align: 1px;
+      flex-shrink: 0;
+    }
+
+    .q-item.is-correct .q-num {
+      background: var(--success);
+    }
+
+    .q-item.is-wrong .q-num {
+      background: var(--danger);
+    }
+
+    .q-item.is-partial .q-num {
+      background: var(--warning);
+    }
+
+    /* O/X Buttons */
+    .ox-group {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ox-btn {
+      width: 54px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ox-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .ox-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .ox-btn.correct-highlight {
+      border-color: var(--success);
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .ox-btn.wrong-highlight {
+      border-color: var(--danger);
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    /* Word Choice Inline Pills */
+    .choice-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px 6px;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+
+    .choice-btn {
+      border: 1.5px solid transparent;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .choice-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .choice-btn.correct-highlight {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .choice-btn.wrong-highlight {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+      text-decoration: line-through;
+    }
+
+    /* Fill in the blank inputs */
+    .blank-input {
+      display: inline-block;
+      width: 158px;
+      max-width: 100%;
+      padding: 5px 12px;
+      margin: 0 4px;
+      border: 2px solid var(--border-strong);
+      border-radius: 9px;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      transition: all 0.16s ease;
+      vertical-align: baseline;
+    }
+
+    .blank-input.short {
+      width: 120px;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .blank-input.input-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #065f46;
+    }
+
+    .blank-input.input-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    .given-term {
+      display: inline-block;
+      padding: 3px 12px;
+      margin: 0 4px;
+      border-radius: 9px;
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      color: #3730a3;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .hint-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hint-toggle {
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-subtle);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hint-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .hint-text {
+      display: none;
+      font-size: 13px;
+      color: #b45309;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .hint-text.show {
+      display: inline-block;
+    }
+
+    /* Word Bank (Optional Aid) */
+    .wordbank-box {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wordbank-box.show {
+      display: flex;
+    }
+
+    .wordbank-chip {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Feedback Box */
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #065f46;
+    }
+
+    .feedback.wrong {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+    }
+
+    .feedback.partial {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: #92400e;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Matching (선 긋기) Interactive Board */
+    .match-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) 90px minmax(0, 1fr);
+      gap: 12px 0;
+      align-items: stretch;
+      margin-top: 8px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      overflow: visible;
+    }
+
+    .match-card {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 70px;
+      user-select: none;
+    }
+
+    .match-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .match-card.selected-source {
+      border-color: var(--primary);
+      background: #dbeafe;
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .match-card.connected {
+      border-color: #60a5fa;
+      background: #f8fbff;
+    }
+
+    .match-card.is-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .match-card.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .match-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .match-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border-strong);
+      background: #ffffff;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .match-card.selected-source .match-dot,
+    .match-card.connected .match-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .match-card.is-correct .match-dot {
+      border-color: var(--success);
+      background: var(--success);
+    }
+
+    .match-card.is-wrong .match-dot {
+      border-color: var(--danger);
+      background: var(--danger);
+    }
+
+    .match-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .match-card.is-correct .match-badge {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .match-card.is-wrong .match-badge {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .match-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 14px;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .match-right-inner {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .match-feedback-list {
+      margin-top: 14px;
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .match-feedback-list.show {
+      display: grid;
+    }
+
+    /* Competency Check Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14.5px;
+    }
+
+    .comp-table tr:last-child th,
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comp-table th {
+      width: 190px;
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+      border-right: 1px solid var(--border);
+    }
+
+    .comp-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .check-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .check-pill input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .check-pill.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    /* Tab 2: Case Study & Activities (p.160-161) */
+    .case-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .case-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 10px;
+      background: #f8fafc;
+      transition: all 0.16s ease;
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .stance-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stance-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .stance-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      box-shadow: 0 0 0 2px var(--primary-ring);
+    }
+
+    .kw-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .kw-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .kw-chip.hit {
+      background: var(--success-bg);
+      color: #065f46;
+      border-color: var(--success-border);
+    }
+
+    .model-answer {
+      display: none;
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .model-answer.show {
+      display: block;
+    }
+
+    .self-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    .self-table th, .self-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .self-table th {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+
+    .self-table td.center, .self-table th.center {
+      text-align: center;
+      width: 82px;
+    }
+
+    .recommend-banner {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .recommend-banner.show {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-teal {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background: #0f766e;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 8px;
+    }
+
+    /* Floating Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bottom-status {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Student Info Card & Submission Status */
+    .student-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .student-card.has-error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field-label .req {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .field-input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .student-error-msg {
+      display: none;
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .student-error-msg.show {
+      display: block;
+    }
+
+    .submit-status-box {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+    }
+
+    .submit-status-box.show {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .submit-status-box.pending {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .submit-status-box.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    .submit-status-box.warning {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: #92400e;
+    }
+
+    .submit-status-box.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+
+    .submit-status-box a {
+      color: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .source-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      margin-top: 24px;
+    }
+
+    .source-footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .source-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .q-row {
+        flex-direction: column;
+      }
+      .ox-group {
+        align-self: flex-end;
+      }
+      .match-board {
+        grid-template-columns: minmax(0, 1.3fr) 48px minmax(0, 1fr);
+      }
+      .match-card {
+        padding: 10px 12px;
+      }
+      .match-text {
+        font-size: 13.5px;
+      }
+      .comp-table th {
+        width: 120px;
+        font-size: 13px;
+      }
+      .progress-cluster {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .toolbar-wrap, .bottom-bar, .hint-toggle, .result-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding-bottom: 0;
+      }
+      .section-card, .result-banner {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-glass">고등학교 인공지능 기초</span>
+        <span class="badge badge-glass">Ⅲ. 인공지능의 사회적 영향</span>
+        <span class="badge badge-glass">교과서 160~161쪽 · 165쪽 · 정답 241쪽</span>
+      </div>
+      <h1>인공지능과 윤리 · 단원 정리 자동 채점 학습지</h1>
+      <p>교과서 단원 정리 문제(O/X, 단어 고르기, 빈칸 채우기, 선 긋기)를 직접 풀고 즉시 자동 채점 및 교과서 해설을 확인해 보세요.</p>
+    </div>
+  </header>
+
+  <!-- Sticky Toolbar -->
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <nav class="tabs" role="tablist" aria-label="학습 영역 선택">
+        <button class="tab-btn active" id="tabBtnQuiz" role="tab" aria-selected="true" onclick="switchTab('quiz')">
+          📝 단원 정리 자동 채점 (p.165)
+        </button>
+        <button class="tab-btn" id="tabBtnCase" role="tab" aria-selected="false" onclick="switchTab('case')">
+          💬 「인공지능과 윤리」 정리 (p.160~161)
+        </button>
+      </nav>
+      <div class="progress-cluster" id="quizProgressCluster">
+        <span class="progress-text" id="progressText">작성 현황: 0 / 12 문항</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 단원 정리 (p.165) ==================== -->
+    <div class="tab-panel active" id="panelQuiz">
+
+      <!-- Student Information Card -->
+      <section class="student-card" id="studentInfoCard">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="section-tag">
+            <span class="tag-pill">학생 정보</span>
+            <h2 style="font-size:17px;font-weight:700;">학번과 이름을 입력하세요</h2>
+          </div>
+          <span style="font-size:12.5px;color:var(--text-subtle);">제출 시 자동 채점 후 구글 드라이브(work1203)에 개인 채점 시트가 생성됩니다.</span>
+        </div>
+        <div class="student-grid">
+          <div class="field-group">
+            <label class="field-label" for="studentId">학번 <span class="req">*</span></label>
+            <input type="text" class="field-input" id="studentId" placeholder="예: 10205" autocomplete="off" oninput="onStudentInfoInput()" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="studentName">이름 <span class="req">*</span></label>
+            <input type="text" class="field-input" id="studentName" placeholder="예: 홍길동" autocomplete="off" oninput="onStudentInfoInput()" />
+          </div>
+        </div>
+        <div class="student-error-msg" id="studentErrorMsg">⚠️ 제출 및 자동 채점을 위해 학번과 이름을 모두 입력해 주세요.</div>
+      </section>
+
+      <!-- Result Summary Banner -->
+      <section class="result-banner" id="resultBanner" aria-live="polite">
+        <div class="result-top">
+          <div class="score-ring-wrap">
+            <svg viewBox="0 0 112 112">
+              <circle class="score-ring-bg" cx="56" cy="56" r="46"></circle>
+              <circle class="score-ring-fg" id="scoreRingFg" cx="56" cy="56" r="46"></circle>
+            </svg>
+            <div class="score-ring-label">
+              <span class="score-num" id="scorePercent">0점</span>
+              <span class="score-sub" id="scoreFraction">0 / 12</span>
+            </div>
+          </div>
+          <div class="result-info">
+            <div class="result-title" id="resultTitle">채점 결과</div>
+            <p class="result-desc" id="resultDesc"></p>
+            <div class="breakdown-grid" id="breakdownGrid"></div>
+          </div>
+        </div>
+        <div class="submit-status-box" id="submitStatusBox" role="status"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-sm" id="btnRetryWrong" onclick="retryWrongOnly()">🔁 오답만 다시 풀기</button>
+          <button class="btn btn-outline btn-sm" onclick="resetQuiz()">🗑️ 전체 초기화</button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ 결과 인쇄 / PDF</button>
+        </div>
+      </section>
+
+      <!-- Section 1: O, X 표기 (1~2번) -->
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill">O, X 표기</span>
+              <h2>1~2번 문항</h2>
+            </div>
+            <p class="section-guide">다음 중 옳은 설명은 ○표, 옳지 않은 것은 ×표를 선택해 보시오.</p>
+          </div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="q-item" id="card-q1">
+          <div class="q-row">
+            <div class="q-body">
+              <span class="q-num">1</span>
+              인공지능은 다양한 분야와 융합하여 사회 전반에 영향을 미치고 있다.
+            </div>
+            <div class="ox-group" role="radiogroup" aria-label="1번 O, X 선택">
+              <button type="button" class="ox-btn" data-q="q1" data-val="O" onclick="selectOX('q1', 'O')">○</button>
+              <button type="button" class="ox-btn" data-q="q1" data-val="X" onclick="selectOX('q1', 'X')">×</button>
+            </div>
+          </div>
+          <div class="feedback" id="fb-q1"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-item" id="card-q2">
+          <div class="q-row">
+            <div class="q-body">
+              <span class="q-num">2</span>
+              인간과 인공지능이 공존하는 삶은 부정적 측면이 많아 인간이 직업을 뺏기고, 인간의 존엄성 등의 문제가 많으므로 도입하지 말아야 한다.
+            </div>
+            <div class="ox-group" role="radiogroup" aria-label="2번 O, X 선택">
+              <button type="button" class="ox-btn" data-q="q2" data-val="O" onclick="selectOX('q2', 'O')">○</button>
+              <button type="button" class="ox-btn" data-q="q2" data-val="X" onclick="selectOX('q2', 'X')">×</button>
+            </div>
+          </div>
+          <div class="feedback" id="fb-q2"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: 단어 고르기 (3~4번) -->
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill">단어 고르기</span>
+              <h2>3~4번 문항</h2>
+            </div>
+            <p class="section-guide">( &nbsp;&nbsp;&nbsp;&nbsp; ) 안의 단어 중 옳은 단어를 선택하시오.</p>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-item" id="card-q3">
+          <div class="q-body">
+            <span class="q-num">3</span>
+            1970년대에 의학, 법률 등 전문 지식이 필요한 분야에서 활용할 수 있는 인공지능인
+            <span class="choice-wrap" role="radiogroup" aria-label="3번 단어 선택">
+              <button type="button" class="choice-btn" data-q="q3" data-val="GAN" onclick="selectChoice('q3', 'GAN')">GAN</button>
+              <button type="button" class="choice-btn" data-q="q3" data-val="전문가 시스템" onclick="selectChoice('q3', '전문가 시스템')">전문가 시스템</button>
+            </span>이 주목을 받았다.
+          </div>
+          <div class="feedback" id="fb-q3"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-item" id="card-q4">
+          <div class="q-body">
+            <span class="q-num">4</span>
+            인간은 경험, 문화, 교육으로, 인공지능은 학습 데이터와 알고리즘으로 인해
+            <span class="choice-wrap" role="radiogroup" aria-label="4번 단어 선택">
+              <button type="button" class="choice-btn" data-q="q4" data-val="편향" onclick="selectChoice('q4', '편향')">편향</button>
+              <button type="button" class="choice-btn" data-q="q4" data-val="악용" onclick="selectChoice('q4', '악용')">악용</button>
+            </span>될 수 있다.
+          </div>
+          <div class="feedback" id="fb-q4"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: 빈칸 채우기 (5~8번) -->
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill">빈칸 채우기</span>
+              <h2>5~8번 문항</h2>
+            </div>
+            <p class="section-guide">빈칸에 알맞은 말을 써넣으시오. (띄어쓰기 무관하게 자동 채점되며, 7번의 두 빈칸은 순서 무관)</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnWordBank" onclick="toggleWordBank()">
+            💡 보기 단어장 열기
+          </button>
+        </div>
+
+        <div class="wordbank-box" id="wordBankBox">
+          <strong>참고 보기 (무작위 순):</strong>
+          <span class="wordbank-chip">투명성</span>
+          <span class="wordbank-chip">초연결 사회</span>
+          <span class="wordbank-chip">윤리적 딜레마</span>
+          <span class="wordbank-chip">공정성</span>
+          <span class="wordbank-chip">인공지능 소양</span>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-item" id="card-q5">
+          <div class="q-body">
+            <span class="q-num">5</span>
+            <input type="text" class="blank-input" id="input-q5" placeholder="빈칸 입력" autocomplete="off" oninput="onBlankInput()" />는
+            인터넷, 통신 기술의 발달로 사람, 데이터, 사물 등 모든 것이 네트워크로 연결된 사회를 말한다.
+          </div>
+          <div class="hint-bar">
+            <button type="button" class="hint-toggle" onclick="toggleHint('hint-q5')">초성 힌트 보기</button>
+            <span class="hint-text" id="hint-q5">초성: ㅊㅇㄱ ㅅㅎ (5글자)</span>
+          </div>
+          <div class="feedback" id="fb-q5"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-item" id="card-q6">
+          <div class="q-body">
+            <span class="q-num">6</span>
+            인공지능 기술을 이해하고 올바르게 활용할 줄 아는
+            <input type="text" class="blank-input" id="input-q6" placeholder="빈칸 입력" autocomplete="off" oninput="onBlankInput()" />에는
+            인공지능 윤리 의식, 데이터 문해력, 인공지능 문제 해결력이 있다.
+          </div>
+          <div class="hint-bar">
+            <button type="button" class="hint-toggle" onclick="toggleHint('hint-q6')">초성 힌트 보기</button>
+            <span class="hint-text" id="hint-q6">초성: ㅇㄱㅈㄴ ㅅㅇ (6글자)</span>
+          </div>
+          <div class="feedback" id="fb-q6"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q-item" id="card-q7">
+          <div class="q-body">
+            <span class="q-num">7</span>
+            인공지능 윤리의 주요 내용은
+            <span class="given-term">책임성</span>,
+            <input type="text" class="blank-input short" id="input-q7a" placeholder="빈칸 1" autocomplete="off" oninput="onBlankInput()" />,
+            <input type="text" class="blank-input short" id="input-q7b" placeholder="빈칸 2" autocomplete="off" oninput="onBlankInput()" />을
+            중점적으로 강조하고 있다.
+          </div>
+          <div class="hint-bar">
+            <button type="button" class="hint-toggle" onclick="toggleHint('hint-q7')">초성 힌트 보기</button>
+            <span class="hint-text" id="hint-q7">초성: ㄱㅈㅅ, ㅌㅁㅅ (순서 무관)</span>
+          </div>
+          <div class="feedback" id="fb-q7"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="q-item" id="card-q8">
+          <div class="q-body">
+            <span class="q-num">8</span>
+            <input type="text" class="blank-input" id="input-q8" placeholder="빈칸 입력" autocomplete="off" oninput="onBlankInput()" />란
+            어떠한 상황에서 한 가지 결정을 내려야 하는데, 그 결정이 도덕적으로 복잡하거나 모순적인 결과를 초래할 수 있는 상황을 말한다.
+          </div>
+          <div class="hint-bar">
+            <button type="button" class="hint-toggle" onclick="toggleHint('hint-q8')">초성 힌트 보기</button>
+            <span class="hint-text" id="hint-q8">초성: ㅇㄹㅈ ㄷㄹㅁ (6글자)</span>
+          </div>
+          <div class="feedback" id="fb-q8"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: 선 긋기 (9~12번) -->
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill">선 긋기</span>
+              <h2>9~12번 문항</h2>
+            </div>
+            <p class="section-guide">왼쪽 설명을 클릭한 뒤 오른쪽 관련 개념을 클릭하여 선으로 연결하시오. (다시 클릭하면 연결을 변경할 수 있습니다.)</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearAllMatches()">선 모두 지우기</button>
+        </div>
+
+        <div class="match-board" id="matchBoard">
+          <svg class="match-svg" id="matchSvg" aria-hidden="true"></svg>
+
+          <!-- Left Column: 9~12 -->
+          <div class="match-col">
+            <div class="match-card" id="left-q9" data-left="q9" onclick="clickMatchLeft('q9')">
+              <div class="match-text"><span class="q-num">9</span> 인공지능을 통해 효율적으로 문제를 해결할 줄 안다.</div>
+              <span class="match-badge" id="badge-q9" style="display:none;"></span>
+              <span class="match-dot" id="dot-q9"></span>
+            </div>
+            <div class="match-card" id="left-q10" data-left="q10" onclick="clickMatchLeft('q10')">
+              <div class="match-text"><span class="q-num">10</span> 데이터를 올바르게 이해하고 분석하여 문제를 통찰한다.</div>
+              <span class="match-badge" id="badge-q10" style="display:none;"></span>
+              <span class="match-dot" id="dot-q10"></span>
+            </div>
+            <div class="match-card" id="left-q11" data-left="q11" onclick="clickMatchLeft('q11')">
+              <div class="match-text"><span class="q-num">11</span> 인공지능의 오류로 인한 책임이 누구에게 있어야 하는지 명확히 정하는 것이다.</div>
+              <span class="match-badge" id="badge-q11" style="display:none;"></span>
+              <span class="match-dot" id="dot-q11"></span>
+            </div>
+            <div class="match-card" id="left-q12" data-left="q12" onclick="clickMatchLeft('q12')">
+              <div class="match-text"><span class="q-num">12</span> 기술의 빠른 변화, 편향과 알고리즘에 의한 문제, 기술의 악용 및 위험성의 문제에 적절히 대응한다.</div>
+              <span class="match-badge" id="badge-q12" style="display:none;"></span>
+              <span class="match-dot" id="dot-q12"></span>
+            </div>
+          </div>
+
+          <!-- Center Spacer for SVG Curves -->
+          <div></div>
+
+          <!-- Right Column: ㉠~㉣ -->
+          <div class="match-col">
+            <div class="match-card" id="right-A" data-right="A" onclick="clickMatchRight('A')">
+              <span class="match-dot" id="dot-A"></span>
+              <div class="match-right-inner">
+                <span class="match-symbol">㉠</span>
+                <span class="match-text"><strong>책임성</strong></span>
+              </div>
+            </div>
+            <div class="match-card" id="right-B" data-right="B" onclick="clickMatchRight('B')">
+              <span class="match-dot" id="dot-B"></span>
+              <div class="match-right-inner">
+                <span class="match-symbol">㉡</span>
+                <span class="match-text"><strong>사회적 책임</strong></span>
+              </div>
+            </div>
+            <div class="match-card" id="right-C" data-right="C" onclick="clickMatchRight('C')">
+              <span class="match-dot" id="dot-C"></span>
+              <div class="match-right-inner">
+                <span class="match-symbol">㉢</span>
+                <span class="match-text"><strong>데이터 문해력</strong></span>
+              </div>
+            </div>
+            <div class="match-card" id="right-D" data-right="D" onclick="clickMatchRight('D')">
+              <span class="match-dot" id="dot-D"></span>
+              <div class="match-right-inner">
+                <span class="match-symbol">㉣</span>
+                <span class="match-text"><strong>인공지능 문제 해결력</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="match-feedback-list" id="matchFeedbackList"></div>
+      </section>
+
+      <!-- Section 5: 역량 Check! (p.165 하단) -->
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill teal">역량 Check!</span>
+              <h2>스스로 역량 점검하기</h2>
+            </div>
+            <p class="section-guide">「인공지능의 사회적 영향」 단원에서 길러진 역량에 ∨표를 해 보자.</p>
+          </div>
+          <span class="progress-text" id="compSummary">0 / 9 역량 체크됨</span>
+        </div>
+
+        <table class="comp-table">
+          <tbody>
+            <tr>
+              <th>컴퓨팅 사고력</th>
+              <td>
+                <div class="comp-checks">
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 추상화 능력</label>
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 자동화 능력</label>
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 창의·융합 능력</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>디지털 문화 소양</th>
+              <td>
+                <div class="comp-checks">
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 디지털 의사소통·협업 능력</label>
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 디지털 윤리 의식</label>
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 디지털 기술 활용 능력</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>인공지능 소양</th>
+              <td>
+                <div class="comp-checks">
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 인공지능 문제 해결력</label>
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 데이터 문해력</label>
+                  <label class="check-pill"><input type="checkbox" onchange="updateCompCheck(this)" /> 인공지능 윤리 의식</label>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: 「인공지능과 윤리」 정리 (p.160~161) ==================== -->
+    <div class="tab-panel" id="panelCase">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill">AI 역량 키우기 · p.160</span>
+              <h2>「인공지능과 윤리」 정리 — 사례를 통한 인공지능 윤리 토론</h2>
+            </div>
+            <p class="section-guide">아래 사례를 읽고 답안을 작성하면 핵심 키워드 포함 여부를 자동으로 점검하고 예시 답안을 비교해 볼 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="case-box">
+          <div class="case-label">사례</div>
+          <p>
+            최근 한 도시에서는 묻지마 범죄와 같은 악성 범죄 예방과 효율적인 범죄자 검거를 위해 인공지능 기반의 CCTV 분석 시스템을 도입하였다.
+            이 시스템은 CCTV 영상을 분석하여 의심스러운 복장이나 행동을 감지하고, 범죄가 일어나기 전에 미리 예측하여 검거할 수 있도록 돕는다.
+            이러한 범죄 예측 시스템으로 한 해 동안 범죄 발생률이 70%나 감소하였다.
+          </p>
+        </div>
+
+        <!-- Case Q1 -->
+        <div class="q-item">
+          <div class="q-body">
+            <span class="tag-pill" style="margin-right:6px;">지식·이해</span>
+            <strong>1.</strong> 의심스러운 복장이나 행동을 판단하는 기준에 편향이 있을 경우, 어떤 문제나 논란이 발생할지 적어 보자.
+          </div>
+          <textarea class="essay-textarea" id="essay-1" placeholder="예: 특정 복장이나 집단에 대한 편견이 학습 데이터에 반영되면 무고한 시민을 범죄자로 오인하는 차별과 인권 침해가 발생할 수 있다." oninput="checkEssayKeywords(1)"></textarea>
+          <div class="kw-list" id="kw-1"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleModelAnswer('model-1')">예시 답안 비교</button>
+          </div>
+          <div class="model-answer" id="model-1">
+            <strong>예시 답안:</strong> 학습 데이터나 판단 기준에 편향이 존재하면 특정 복장, 연령, 인종, 행동 양식을 가진 무고한 시민을 잠재적 범죄자로 오인하여 불공정한 감시·검문을 하게 된다. 이는 사회적 차별과 낙인효과, 개인의 인권 침해 및 시스템에 대한 신뢰 저하로 이어질 수 있다.
+          </div>
+        </div>
+
+        <!-- Case Q2 -->
+        <div class="q-item">
+          <div class="q-body">
+            <span class="tag-pill" style="margin-right:6px;">과정·기능</span>
+            <strong>2.</strong> 범죄 예측 시스템의 윤리적 딜레마 상황인 ‘대중의 안전’과 ‘개인의 자유’ 중 더 중요하다고 생각되는 것을 고르고, 그 이유를 적어 보자.
+          </div>
+          <div class="stance-group">
+            <button type="button" class="stance-btn" id="stance-safety" onclick="selectStance('safety')">🛡️ 대중의 안전이 더 중요하다</button>
+            <button type="button" class="stance-btn" id="stance-freedom" onclick="selectStance('freedom')">🕊️ 개인의 자유가 더 중요하다</button>
+          </div>
+          <textarea class="essay-textarea" id="essay-2" placeholder="선택한 입장의 이유와 근거를 적어 보세요." oninput="checkEssayKeywords(2)"></textarea>
+          <div class="kw-list" id="kw-2"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleModelAnswer('model-2')">찬반 토론 논거 보기</button>
+          </div>
+          <div class="model-answer" id="model-2">
+            <strong>• 대중의 안전 중시:</strong> 실제로 범죄 발생률이 70% 감소한 만큼, 다수의 생명과 안전을 보호하고 악성 범죄 피해를 사전에 막는 공익적 효과가 매우 크다.<br />
+            <strong>• 개인의 자유 중시:</strong> 범죄를 저지르지도 않은 시민을 상시 감시하고 예측만으로 검거하는 것은 무죄 추정의 원칙과 사생활의 자유를 심각하게 침해할 수 있다.
+          </div>
+        </div>
+
+        <!-- Case Q3 -->
+        <div class="q-item">
+          <div class="q-body">
+            <span class="tag-pill" style="margin-right:6px;">가치·태도</span>
+            <strong>3.</strong> 범죄 예측 시스템이 책임성, 공정성, 투명성을 확보하기 위한 방안을 제시해 보자.
+          </div>
+          <textarea class="essay-textarea" id="essay-3" placeholder="책임성, 공정성, 투명성 각각의 확보 방안을 적어 보세요." oninput="checkEssayKeywords(3)"></textarea>
+          <div class="kw-list" id="kw-3"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleModelAnswer('model-3')">예시 답안 비교</button>
+          </div>
+          <div class="model-answer" id="model-3">
+            <strong>예시 답안:</strong><br />
+            • <strong>책임성:</strong> 오탐지·오검거 발생 시 개발자, 운영 기관, 경찰 중 책임 주체와 피해 구제 절차를 명확히 규정하고 최종 판단은 사람이 하도록 한다.<br />
+            • <strong>공정성:</strong> 특정 집단이나 복장에 치우치지 않도록 다양한 데이터를 균형 있게 학습하고 정기적인 편향성 감사를 실시한다.<br />
+            • <strong>투명성:</strong> 시스템의 작동 원리, 데이터 수집 범위, 판단 근거(설명 가능한 인공지능 활용 등)를 시민에게 투명하게 공개한다.
+          </div>
+        </div>
+      </section>
+
+      <!-- 내 실력 점검하기 (p.160 하단) -->
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill teal">내 실력 점검하기 · p.160</span>
+              <h2>자가 진단 및 맞춤 선택 활동 추천</h2>
+            </div>
+            <p class="section-guide">평가 기준을 읽고 스스로 점검하면, 161쪽 ‘보충’ 또는 ‘심화’ 활동을 자동으로 추천해 드립니다.</p>
+          </div>
+        </div>
+
+        <table class="self-table">
+          <thead>
+            <tr>
+              <th style="width:110px;">내용 요소</th>
+              <th>평가 기준</th>
+              <th class="center">예</th>
+              <th class="center">아니요</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>지식·이해</strong></td>
+              <td>인공지능 편향과 윤리적 딜레마를 이해하고 설명할 수 있는가?</td>
+              <td class="center"><input type="radio" name="self1" value="yes" onchange="updateSelfRecommend()" /></td>
+              <td class="center"><input type="radio" name="self1" value="no" onchange="updateSelfRecommend()" /></td>
+            </tr>
+            <tr>
+              <td><strong>과정·기능</strong></td>
+              <td>인공지능과 관련된 윤리적 딜레마 상황을 토론할 수 있는가?</td>
+              <td class="center"><input type="radio" name="self2" value="yes" onchange="updateSelfRecommend()" /></td>
+              <td class="center"><input type="radio" name="self2" value="no" onchange="updateSelfRecommend()" /></td>
+            </tr>
+            <tr>
+              <td><strong>가치·태도</strong></td>
+              <td>인공지능의 다양한 측면에 대한 비판적 자세와 윤리적 태도를 갖추었는가?</td>
+              <td class="center"><input type="radio" name="self3" value="yes" onchange="updateSelfRecommend()" /></td>
+              <td class="center"><input type="radio" name="self3" value="no" onchange="updateSelfRecommend()" /></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="recommend-banner" id="recommendBanner"></div>
+      </section>
+
+      <!-- 선택 활동 (p.161): 보충 & 심화 -->
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">
+              <span class="tag-pill">선택 활동 · p.161</span>
+              <h2>보충 활동 &amp; 심화 활동 (LIME 이해 확인)</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- 보충 -->
+        <div class="q-item" id="card-supplement">
+          <div class="q-body">
+            <span class="tag-pill" style="background:#fef3c7;color:#92400e;margin-right:6px;">보충</span>
+            ‘미래의 나’를 알려 주는 인공지능 서비스가 개발되었다. 이 서비스는 ‘나’의 과거 데이터와 현재의 행동 패턴, 선호도 등을 분석해 10년 후의 나의 모습과 직업을 예측해 준다. 이 시스템은 어떤 윤리적 문제가 있을지 생각해 보자.
+          </div>
+          <div style="margin-top:8px;font-size:13px;color:var(--text-muted);">
+            <strong>교과서 보기 단어:</strong>
+            <span class="wordbank-chip">편향</span>
+            <span class="wordbank-chip">윤리적 딜레마</span>
+            <span class="wordbank-chip">사회적 책임</span>
+          </div>
+          <textarea class="essay-textarea" id="essay-4" placeholder="보기 단어(편향, 윤리적 딜레마, 사회적 책임)를 활용하여 윤리적 문제를 서술해 보세요." oninput="checkEssayKeywords(4)"></textarea>
+          <div class="kw-list" id="kw-4"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleModelAnswer('model-4')">예시 답안 비교</button>
+          </div>
+          <div class="model-answer" id="model-4">
+            <strong>예시 답안:</strong> 과거 데이터에 성별·배경 등에 따른 <strong>편향</strong>이 반영되면 특정 직업만 추천하거나 개인의 가능성을 제한할 수 있다. 또한 예측 결과를 개인에게 그대로 알려 줄지 여부를 둘러싼 <strong>윤리적 딜레마</strong>와, 부정확한 예측이나 개인정보 유출로 인한 피해에 대한 <strong>사회적 책임</strong> 문제가 발생할 수 있다.
+          </div>
+        </div>
+
+        <!-- 심화 (LIME 미니 자동 채점 퀴즈) -->
+        <div class="q-item" id="card-lime">
+          <div class="q-body">
+            <span class="tag-pill teal" style="margin-right:6px;">심화 · LIME</span>
+            <strong>설명 가능한 인공지능(XAI) 확인 문제</strong><br />
+            LIME(Local Interpretable Model-agnostic Explanations)은 입력 데이터의 어떤 영역(예: 개구리 얼굴, 강아지의 흰 부분 픽셀)을 근거로 예측했는지 시각적으로 보여 주는 기법이다. 이러한 설명 가능한 인공지능 기술은 인공지능 윤리의 3대 주요 요소 중 무엇을 높이는 데 가장 직접적으로 기여하는가?
+          </div>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="choice-btn" style="border:1.5px solid var(--border-strong);" data-lime="투명성" onclick="gradeLime('투명성', this)">① 투명성</button>
+            <button type="button" class="choice-btn" style="border:1.5px solid var(--border-strong);" data-lime="초연결성" onclick="gradeLime('초연결성', this)">② 초연결성</button>
+            <button type="button" class="choice-btn" style="border:1.5px solid var(--border-strong);" data-lime="자동화" onclick="gradeLime('자동화', this)">③ 자동화</button>
+          </div>
+          <div class="feedback" id="fb-lime"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="source-footer">
+      원본 교과서: <a href="https://viewer.cmass.kr/html/ebook/25exh/high/info_tech/H22_AI/H22_AI_text/H22_AI_text.html#p=167" target="_blank" rel="noopener">고등학교 인공지능 기초 (Ⅲ. 인공지능의 사회적 영향 단원 정리 p.165 / 정답 p.241)</a>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Action Bar -->
+  <div class="bottom-bar" id="bottomBar">
+    <div class="bottom-bar-inner">
+      <div class="bottom-status" id="bottomStatus">12문항 중 0문항 작성 완료</div>
+      <div class="bottom-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetQuiz()">초기화</button>
+        <button type="button" class="btn btn-primary" id="btnGradeAll" onclick="submitAndGrade()">🚀 제출하기 (자동 채점)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== GOOGLE APPS SCRIPT 설정 ====================
+    // apps_script_Code.gs를 웹 앱으로 배포한 뒤 발급된 URL을 아래에 붙여넣으세요.
+    // 예: 'https://script.google.com/macros/s/AKfycb.../exec'
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw1X5KCfj9qlvMxIIgRLfwVwjKoKPGNhc4_4EY-35EQID8wv9eB9ckcDVDGg2b3zgZqtw/exec';
+
+    // ==================== STATE & ANSWER KEY (교과서 p.241 기준) ====================
+    const QUESTION_META = {
+      q1: { number: 1, category: 'O, X 표기', question: '인공지능은 다양한 분야와 융합하여 사회 전반에 영향을 미치고 있다.' },
+      q2: { number: 2, category: 'O, X 표기', question: '인간과 인공지능이 공존하는 삶은 부정적 측면이 많아 인간이 직업을 뺏기고, 인간의 존엄성 등의 문제가 많으므로 도입하지 말아야 한다.' },
+      q3: { number: 3, category: '단어 고르기', question: '1970년대에 의학, 법률 등 전문 지식이 필요한 분야에서 활용할 수 있는 인공지능인 (GAN / 전문가 시스템)이 주목을 받았다.' },
+      q4: { number: 4, category: '단어 고르기', question: '인간은 경험, 문화, 교육으로, 인공지능은 학습 데이터와 알고리즘으로 인해 (편향 / 악용)될 수 있다.' },
+      q5: { number: 5, category: '빈칸 채우기', question: '( )는 인터넷, 통신 기술의 발달로 사람, 데이터, 사물 등 모든 것이 네트워크로 연결된 사회를 말한다.' },
+      q6: { number: 6, category: '빈칸 채우기', question: '인공지능 기술을 이해하고 올바르게 활용할 줄 아는 ( )에는 인공지능 윤리 의식, 데이터 문해력, 인공지능 문제 해결력이 있다.' },
+      q7: { number: 7, category: '빈칸 채우기', question: '인공지능 윤리의 주요 내용은 (책임성), ( ), ( )을 중점적으로 강조하고 있다.' },
+      q8: { number: 8, category: '빈칸 채우기', question: '( )란 어떠한 상황에서 한 가지 결정을 내려야 하는데, 그 결정이 도덕적으로 복잡하거나 모순적인 결과를 초래할 수 있는 상황을 말한다.' },
+      q9: { number: 9, category: '선 긋기', question: '인공지능을 통해 효율적으로 문제를 해결할 줄 안다.' },
+      q10: { number: 10, category: '선 긋기', question: '데이터를 올바르게 이해하고 분석하여 문제를 통찰한다.' },
+      q11: { number: 11, category: '선 긋기', question: '인공지능의 오류로 인한 책임이 누구에게 있어야 하는지 명확히 정하는 것이다.' },
+      q12: { number: 12, category: '선 긋기', question: '기술의 빠른 변화, 편향과 알고리즘에 의한 문제, 기술의 악용 및 위험성의 문제에 적절히 대응한다.' }
+    };
+
+    const RIGHT_LABELS = {
+      A: '㉠ 책임성',
+      B: '㉡ 사회적 책임',
+      C: '㉢ 데이터 문해력',
+      D: '㉣ 인공지능 문제 해결력'
+    };
+
+    const RIGHT_SYMBOLS = { A: '㉠', B: '㉡', C: '㉢', D: '㉣' };
+
+    const ANSWER_KEY = {
+      q1: {
+        type: 'ox',
+        answer: 'O',
+        explanation: '인공지능은 의료, 교육, 금융, 예술 등 다양한 분야와 융합하여 사회 전반에 큰 영향을 미치고 있습니다.'
+      },
+      q2: {
+        type: 'ox',
+        answer: 'X',
+        explanation: '교과서 풀이: 인공지능을 활용하면 생산성이 향상되고 단순한 일을 효율적으로 처리하게 되어 여가 시간이 많아지는 긍정적인 측면도 있습니다.'
+      },
+      q3: {
+        type: 'choice',
+        answer: '전문가 시스템',
+        explanation: '1970년대에는 의학, 법률 등 특정 분야의 전문가 지식을 규칙 기반으로 구현한 ‘전문가 시스템’이 주목을 받았습니다. (GAN은 2014년 발표된 생성적 적대 신경망입니다.)'
+      },
+      q4: {
+        type: 'choice',
+        answer: '편향',
+        explanation: '인간은 경험·문화·교육으로, 인공지능은 편중된 학습 데이터와 알고리즘으로 인해 ‘편향’될 수 있습니다.'
+      },
+      q5: {
+        type: 'blank',
+        displayAnswer: '초연결 사회',
+        accepted: ['초연결사회'],
+        explanation: '인터넷과 통신 기술의 발달로 사람·데이터·사물 등 모든 것이 네트워크로 연결된 사회를 ‘초연결 사회’라고 합니다.'
+      },
+      q6: {
+        type: 'blank',
+        displayAnswer: '인공지능 소양',
+        accepted: ['인공지능소양', 'ai소양'],
+        explanation: '인공지능 기술을 이해하고 올바르게 활용할 줄 아는 ‘인공지능 소양’은 인공지능 윤리 의식, 데이터 문해력, 인공지능 문제 해결력으로 구성됩니다.'
+      },
+      q7: {
+        type: 'doubleBlank',
+        displayAnswer: '공정성, 투명성',
+        requiredSet: ['공정성', '투명성'],
+        explanation: '인공지능 윤리의 주요 내용은 ‘책임성’, ‘공정성’, ‘투명성’ 세 가지를 중점적으로 강조합니다.'
+      },
+      q8: {
+        type: 'blank',
+        displayAnswer: '윤리적 딜레마',
+        accepted: ['윤리적딜레마'],
+        explanation: '한 가지 결정을 내려야 하지만 도덕적으로 복잡하거나 모순적인 결과를 초래할 수 있는 상황을 ‘윤리적 딜레마’라고 합니다.'
+      },
+      q9: { type: 'match', answer: 'D', explanation: '인공지능을 통해 효율적으로 문제를 해결할 줄 아는 능력 → ㉣ 인공지능 문제 해결력' },
+      q10: { type: 'match', answer: 'C', explanation: '데이터를 올바르게 이해하고 분석하여 문제를 통찰하는 능력 → ㉢ 데이터 문해력' },
+      q11: { type: 'match', answer: 'A', explanation: '인공지능의 오류로 인한 책임 주체를 명확히 정하는 것 → ㉠ 책임성' },
+      q12: { type: 'match', answer: 'B', explanation: '기술 변화, 편향, 악용 및 위험성에 적절히 대응하는 것 → ㉡ 사회적 책임' }
+    };
+
+    const ESSAY_KEYWORDS = {
+      1: ['편향', '차별', '오인', '인권', '공정성', '낙인', '무고'],
+      2: ['안전', '자유', '사생활', '범죄', '감시', '인권', '예방'],
+      3: ['책임성', '공정성', '투명성', '데이터', '알고리즘', '공개', '검증'],
+      4: ['편향', '윤리적 딜레마', '사회적 책임']
+    };
+
+    const state = {
+      studentId: '',
+      studentName: '',
+      answers: {
+        q1: null, q2: null, q3: null, q4: null,
+        q5: '', q6: '', q7a: '', q7b: '', q8: '',
+        q9: null, q10: null, q11: null, q12: null
+      },
+      lockedCorrect: {},
+      selectedLeft: null,
+      graded: false,
+      lastResults: {},
+      lastPayload: null,
+      selectedStance: '',
+      limeChoice: ''
+    };
+
+    const STORAGE_KEY = 'ai_ethics_unit_quiz_v1';
+
+    // ==================== STUDENT INFO ====================
+    function onStudentInfoInput() {
+      const idEl = document.getElementById('studentId');
+      const nameEl = document.getElementById('studentName');
+      state.studentId = idEl.value.trim();
+      state.studentName = nameEl.value.trim();
+
+      if (state.studentId) idEl.classList.remove('invalid');
+      if (state.studentName) nameEl.classList.remove('invalid');
+      if (state.studentId && state.studentName) {
+        document.getElementById('studentInfoCard').classList.remove('has-error');
+        document.getElementById('studentErrorMsg').classList.remove('show');
+      }
+      saveState();
+    }
+
+    function validateStudentInfo() {
+      const idEl = document.getElementById('studentId');
+      const nameEl = document.getElementById('studentName');
+      state.studentId = idEl.value.trim();
+      state.studentName = nameEl.value.trim();
+
+      const idMissing = !state.studentId;
+      const nameMissing = !state.studentName;
+      idEl.classList.toggle('invalid', idMissing);
+      nameEl.classList.toggle('invalid', nameMissing);
+
+      if (idMissing || nameMissing) {
+        const card = document.getElementById('studentInfoCard');
+        card.classList.add('has-error');
+        document.getElementById('studentErrorMsg').classList.add('show');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        (idMissing ? idEl : nameEl).focus();
+        return false;
+      }
+
+      document.getElementById('studentInfoCard').classList.remove('has-error');
+      document.getElementById('studentErrorMsg').classList.remove('show');
+      return true;
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+      const isQuiz = tab === 'quiz';
+      document.getElementById('tabBtnQuiz').classList.toggle('active', isQuiz);
+      document.getElementById('tabBtnQuiz').setAttribute('aria-selected', isQuiz);
+      document.getElementById('tabBtnCase').classList.toggle('active', !isQuiz);
+      document.getElementById('tabBtnCase').setAttribute('aria-selected', !isQuiz);
+
+      document.getElementById('panelQuiz').classList.toggle('active', isQuiz);
+      document.getElementById('panelCase').classList.toggle('active', !isQuiz);
+      document.getElementById('quizProgressCluster').style.display = isQuiz ? 'flex' : 'none';
+      document.getElementById('bottomBar').style.display = isQuiz ? 'block' : 'none';
+
+      if (isQuiz) {
+        requestAnimationFrame(drawMatchLines);
+      }
+    }
+
+    // ==================== QUIZ INTERACTIONS ====================
+    function selectOX(qId, val) {
+      if (state.lockedCorrect[qId]) return;
+      state.answers[qId] = val;
+      document.querySelectorAll(`.ox-btn[data-q="${qId}"]`).forEach(btn => {
+        btn.classList.remove('selected', 'correct-highlight', 'wrong-highlight');
+        if (btn.dataset.val === val) btn.classList.add('selected');
+      });
+      clearQuestionGradeUI(qId);
+      updateProgress();
+      saveState();
+    }
+
+    function selectChoice(qId, val) {
+      if (state.lockedCorrect[qId]) return;
+      state.answers[qId] = val;
+      document.querySelectorAll(`.choice-btn[data-q="${qId}"]`).forEach(btn => {
+        btn.classList.remove('selected', 'correct-highlight', 'wrong-highlight');
+        if (btn.dataset.val === val) btn.classList.add('selected');
+      });
+      clearQuestionGradeUI(qId);
+      updateProgress();
+      saveState();
+    }
+
+    function onBlankInput() {
+      state.answers.q5 = document.getElementById('input-q5').value;
+      state.answers.q6 = document.getElementById('input-q6').value;
+      state.answers.q7a = document.getElementById('input-q7a').value;
+      state.answers.q7b = document.getElementById('input-q7b').value;
+      state.answers.q8 = document.getElementById('input-q8').value;
+      updateProgress();
+      saveState();
+    }
+
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    function toggleWordBank() {
+      const box = document.getElementById('wordBankBox');
+      const btn = document.getElementById('btnWordBank');
+      const isOpen = box.classList.toggle('show');
+      btn.textContent = isOpen ? '💡 보기 단어장 닫기' : '💡 보기 단어장 열기';
+    }
+
+    function clearQuestionGradeUI(qId) {
+      const card = document.getElementById(`card-${qId}`);
+      if (card) card.classList.remove('is-correct', 'is-wrong', 'is-partial');
+      const fb = document.getElementById(`fb-${qId}`);
+      if (fb) {
+        fb.classList.remove('show', 'correct', 'wrong', 'partial');
+        fb.innerHTML = '';
+      }
+    }
+
+    // ==================== MATCHING (선 긋기) ====================
+    function clickMatchLeft(leftId) {
+      if (state.lockedCorrect[leftId]) return;
+      if (state.selectedLeft === leftId) {
+        state.selectedLeft = null;
+      } else {
+        state.selectedLeft = leftId;
+      }
+      renderMatchUI();
+    }
+
+    function clickMatchRight(rightId) {
+      if (!state.selectedLeft) {
+        // If user clicks right first and something is connected to it, disconnect it (unless locked)
+        for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+          if (state.answers[qId] === rightId && !state.lockedCorrect[qId]) {
+            state.answers[qId] = null;
+            renderMatchUI();
+            updateProgress();
+            saveState();
+            return;
+          }
+        }
+        return;
+      }
+
+      const leftId = state.selectedLeft;
+      // Ensure 1-to-1 matching: clear any other unlocked left item pointing to rightId
+      for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+        if (qId !== leftId && state.answers[qId] === rightId) {
+          if (state.lockedCorrect[qId]) {
+            // Cannot steal a locked correct right node
+            return;
+          }
+          state.answers[qId] = null;
+        }
+      }
+
+      state.answers[leftId] = rightId;
+      state.selectedLeft = null;
+      state.lastResults[leftId] = undefined;
+      renderMatchUI();
+      updateProgress();
+      saveState();
+    }
+
+    function clearAllMatches() {
+      for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+        if (!state.lockedCorrect[qId]) {
+          state.answers[qId] = null;
+          state.lastResults[qId] = undefined;
+        }
+      }
+      state.selectedLeft = null;
+      document.getElementById('matchFeedbackList').classList.remove('show');
+      renderMatchUI();
+      updateProgress();
+      saveState();
+    }
+
+    function renderMatchUI() {
+      const usedRights = new Set();
+      for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+        const leftCard = document.getElementById(`left-${qId}`);
+        const badge = document.getElementById(`badge-${qId}`);
+        const val = state.answers[qId];
+        leftCard.classList.remove('selected-source', 'connected', 'is-correct', 'is-wrong');
+
+        if (state.selectedLeft === qId) {
+          leftCard.classList.add('selected-source');
+        }
+        if (val) {
+          usedRights.add(val);
+          leftCard.classList.add('connected');
+          badge.style.display = 'inline-block';
+          badge.textContent = RIGHT_SYMBOLS[val];
+        } else {
+          badge.style.display = 'none';
+          badge.textContent = '';
+        }
+
+        if (state.lastResults[qId] === true) {
+          leftCard.classList.add('is-correct');
+        } else if (state.lastResults[qId] === false) {
+          leftCard.classList.add('is-wrong');
+        }
+      }
+
+      for (const rId of ['A', 'B', 'C', 'D']) {
+        const rightCard = document.getElementById(`right-${rId}`);
+        rightCard.classList.toggle('connected', usedRights.has(rId));
+        rightCard.classList.remove('is-correct', 'is-wrong');
+
+        // Highlight right card if connected left card has grade result
+        for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+          if (state.answers[qId] === rId && state.lastResults[qId] !== undefined) {
+            rightCard.classList.add(state.lastResults[qId] ? 'is-correct' : 'is-wrong');
+          }
+        }
+      }
+
+      drawMatchLines();
+    }
+
+    function drawMatchLines() {
+      const board = document.getElementById('matchBoard');
+      const svg = document.getElementById('matchSvg');
+      if (!board || !svg || board.offsetParent === null) return;
+
+      const boardRect = board.getBoundingClientRect();
+      svg.innerHTML = '';
+
+      for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+        const rightId = state.answers[qId];
+        if (!rightId) continue;
+
+        const leftDot = document.getElementById(`dot-${qId}`);
+        const rightDot = document.getElementById(`dot-${rightId}`);
+        if (!leftDot || !rightDot) continue;
+
+        const lRect = leftDot.getBoundingClientRect();
+        const rRect = rightDot.getBoundingClientRect();
+
+        const x1 = lRect.left + lRect.width / 2 - boardRect.left;
+        const y1 = lRect.top + lRect.height / 2 - boardRect.top;
+        const x2 = rRect.left + rRect.width / 2 - boardRect.left;
+        const y2 = rRect.top + rRect.height / 2 - boardRect.top;
+
+        const dx = Math.max(30, (x2 - x1) * 0.45);
+        const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathData);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke-width', '3');
+        path.setAttribute('stroke-linecap', 'round');
+
+        let strokeColor = '#2563eb';
+        if (state.lastResults[qId] === true) strokeColor = '#059669';
+        else if (state.lastResults[qId] === false) strokeColor = '#dc2626';
+
+        path.setAttribute('stroke', strokeColor);
+        svg.appendChild(path);
+      }
+    }
+
+    // ==================== NORMALIZATION & AUTO-GRADING ====================
+    function normalizeKorean(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[\s\-_.,()·]/g, '')
+        .trim();
+    }
+
+    function countAnswered() {
+      let count = 0;
+      if (state.answers.q1) count++;
+      if (state.answers.q2) count++;
+      if (state.answers.q3) count++;
+      if (state.answers.q4) count++;
+      if (state.answers.q5.trim()) count++;
+      if (state.answers.q6.trim()) count++;
+      if (state.answers.q7a.trim() && state.answers.q7b.trim()) count++;
+      if (state.answers.q8.trim()) count++;
+      if (state.answers.q9) count++;
+      if (state.answers.q10) count++;
+      if (state.answers.q11) count++;
+      if (state.answers.q12) count++;
+      return count;
+    }
+
+    function updateProgress() {
+      const done = countAnswered();
+      const pct = Math.round((done / 12) * 100);
+      document.getElementById('progressText').textContent = `작성 현황: ${done} / 12 문항`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('bottomStatus').textContent =
+        done === 12
+          ? '모든 문항(12/12)을 작성했습니다! 채점 버튼을 눌러 결과를 확인하세요.'
+          : `12문항 중 ${done}문항 작성 완료`;
+    }
+
+    function gradeAll() {
+      // Sync latest blank inputs
+      onBlankInput();
+      state.graded = true;
+
+      let totalCorrect = 0;
+      const sectionScores = {
+        ox: { label: 'O, X 표기', ok: 0, total: 2 },
+        choice: { label: '단어 고르기', ok: 0, total: 2 },
+        blank: { label: '빈칸 채우기', ok: 0, total: 4 },
+        match: { label: '선 긋기', ok: 0, total: 4 }
+      };
+
+      // 1~2: O/X
+      for (const qId of ['q1', 'q2']) {
+        const key = ANSWER_KEY[qId];
+        const userVal = state.answers[qId];
+        const ok = userVal === key.answer;
+        state.lastResults[qId] = ok;
+        if (ok) { totalCorrect++; sectionScores.ox.ok++; }
+
+        const card = document.getElementById(`card-${qId}`);
+        card.classList.remove('is-correct', 'is-wrong');
+        card.classList.add(ok ? 'is-correct' : 'is-wrong');
+
+        document.querySelectorAll(`.ox-btn[data-q="${qId}"]`).forEach(btn => {
+          btn.classList.remove('correct-highlight', 'wrong-highlight');
+          if (btn.dataset.val === key.answer && ok) btn.classList.add('correct-highlight');
+          else if (btn.dataset.val === userVal && !ok) btn.classList.add('wrong-highlight');
+        });
+
+        showFeedback(qId, ok ? 'correct' : 'wrong',
+          ok ? `정답입니다! (${key.answer === 'O' ? '○' : '×'})`
+             : `${userVal ? '오답입니다.' : '미응답입니다.'} 정답: ${key.answer === 'O' ? '○' : '×'}`,
+          key.explanation
+        );
+      }
+
+      // 3~4: Word Choice
+      for (const qId of ['q3', 'q4']) {
+        const key = ANSWER_KEY[qId];
+        const userVal = state.answers[qId];
+        const ok = userVal === key.answer;
+        state.lastResults[qId] = ok;
+        if (ok) { totalCorrect++; sectionScores.choice.ok++; }
+
+        const card = document.getElementById(`card-${qId}`);
+        card.classList.remove('is-correct', 'is-wrong');
+        card.classList.add(ok ? 'is-correct' : 'is-wrong');
+
+        document.querySelectorAll(`.choice-btn[data-q="${qId}"]`).forEach(btn => {
+          btn.classList.remove('correct-highlight', 'wrong-highlight');
+          if (btn.dataset.val === key.answer && ok) btn.classList.add('correct-highlight');
+          else if (btn.dataset.val === userVal && !ok) btn.classList.add('wrong-highlight');
+        });
+
+        showFeedback(qId, ok ? 'correct' : 'wrong',
+          ok ? `정답입니다! (${key.answer})`
+             : `${userVal ? '오답입니다.' : '미응답입니다.'} 정답: ${key.answer}`,
+          key.explanation
+        );
+      }
+
+      // 5, 6, 8: Single Blank
+      for (const qId of ['q5', 'q6', 'q8']) {
+        const key = ANSWER_KEY[qId];
+        const input = document.getElementById(`input-${qId}`);
+        const norm = normalizeKorean(input.value);
+        const ok = key.accepted.includes(norm);
+        state.lastResults[qId] = ok;
+        if (ok) { totalCorrect++; sectionScores.blank.ok++; }
+
+        const card = document.getElementById(`card-${qId}`);
+        card.classList.remove('is-correct', 'is-wrong');
+        card.classList.add(ok ? 'is-correct' : 'is-wrong');
+
+        input.classList.remove('input-correct', 'input-wrong');
+        input.classList.add(ok ? 'input-correct' : 'input-wrong');
+
+        showFeedback(qId, ok ? 'correct' : 'wrong',
+          ok ? `정답입니다! (${key.displayAnswer})`
+             : `${input.value.trim() ? '오답입니다.' : '미응답입니다.'} 정답: ${key.displayAnswer}`,
+          key.explanation
+        );
+      }
+
+      // 7: Double Blank (공정성, 투명성 - order-independent)
+      {
+        const key = ANSWER_KEY.q7;
+        const inA = document.getElementById('input-q7a');
+        const inB = document.getElementById('input-q7b');
+        const nA = normalizeKorean(inA.value);
+        const nB = normalizeKorean(inB.value);
+
+        const req = key.requiredSet.map(normalizeKorean);
+        const aMatches = req.includes(nA);
+        const bMatches = req.includes(nB) && nB !== nA;
+        const ok = aMatches && bMatches;
+        const partial = !ok && (req.includes(nA) || req.includes(nB));
+
+        state.lastResults.q7 = ok;
+        if (ok) { totalCorrect++; sectionScores.blank.ok++; }
+
+        const card = document.getElementById('card-q7');
+        card.classList.remove('is-correct', 'is-wrong', 'is-partial');
+        card.classList.add(ok ? 'is-correct' : (partial ? 'is-partial' : 'is-wrong'));
+
+        inA.classList.remove('input-correct', 'input-wrong');
+        inB.classList.remove('input-correct', 'input-wrong');
+        inA.classList.add(aMatches ? 'input-correct' : 'input-wrong');
+        inB.classList.add(bMatches ? 'input-correct' : 'input-wrong');
+
+        const statusType = ok ? 'correct' : (partial ? 'partial' : 'wrong');
+        const title = ok
+          ? `정답입니다! (책임성, ${key.displayAnswer})`
+          : partial
+            ? `부분 정답입니다! 두 빈칸 모두 채워야 정답 처리됩니다. 정답: ${key.displayAnswer}`
+            : `${(nA || nB) ? '오답입니다.' : '미응답입니다.'} 정답: ${key.displayAnswer}`;
+        showFeedback('q7', statusType, title, key.explanation);
+      }
+
+      // 9~12: Line Matching
+      const matchFbContainer = document.getElementById('matchFeedbackList');
+      matchFbContainer.innerHTML = '';
+      for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+        const key = ANSWER_KEY[qId];
+        const userVal = state.answers[qId];
+        const ok = userVal === key.answer;
+        state.lastResults[qId] = ok;
+        if (ok) { totalCorrect++; sectionScores.match.ok++; }
+
+        const qNum = qId.replace('q', '');
+        const fbDiv = document.createElement('div');
+        fbDiv.className = `feedback show ${ok ? 'correct' : 'wrong'}`;
+        fbDiv.style.marginTop = '0';
+        fbDiv.innerHTML = `
+          <div class="feedback-title">${ok ? '✅' : '❌'} ${qNum}번 ${ok ? '정답' : (userVal ? '오답' : '미응답')}</div>
+          <div>정답: <strong>${RIGHT_LABELS[key.answer]}</strong></div>
+        `;
+        matchFbContainer.appendChild(fbDiv);
+      }
+      matchFbContainer.classList.add('show');
+      renderMatchUI();
+
+      // Render Score Summary Banner
+      renderResultBanner(totalCorrect, sectionScores);
+      saveState();
+
+      // Build complete graded report payload
+      const details = [];
+      for (const qId of ['q1', 'q2']) {
+        const meta = QUESTION_META[qId];
+        const key = ANSWER_KEY[qId];
+        const userVal = state.answers[qId];
+        const ok = state.lastResults[qId];
+        details.push({
+          number: meta.number,
+          category: meta.category,
+          question: meta.question,
+          userAnswer: userVal === 'O' ? '○' : (userVal === 'X' ? '×' : '(미응답)'),
+          correctAnswer: key.answer === 'O' ? '○' : '×',
+          isCorrect: ok,
+          statusLabel: ok ? '정답' : (userVal ? '오답' : '미응답')
+        });
+      }
+      for (const qId of ['q3', 'q4']) {
+        const meta = QUESTION_META[qId];
+        const key = ANSWER_KEY[qId];
+        const userVal = state.answers[qId];
+        const ok = state.lastResults[qId];
+        details.push({
+          number: meta.number,
+          category: meta.category,
+          question: meta.question,
+          userAnswer: userVal || '(미응답)',
+          correctAnswer: key.answer,
+          isCorrect: ok,
+          statusLabel: ok ? '정답' : (userVal ? '오답' : '미응답')
+        });
+      }
+      for (const qId of ['q5', 'q6', 'q7', 'q8']) {
+        const meta = QUESTION_META[qId];
+        const key = ANSWER_KEY[qId];
+        const ok = state.lastResults[qId];
+        if (qId === 'q7') {
+          const valA = document.getElementById('input-q7a').value.trim();
+          const valB = document.getElementById('input-q7b').value.trim();
+          const cardPartial = document.getElementById('card-q7').classList.contains('is-partial');
+          details.push({
+            number: meta.number,
+            category: meta.category,
+            question: meta.question,
+            userAnswer: (valA || valB) ? `${valA || '(빈칸)'}, ${valB || '(빈칸)'}` : '(미응답)',
+            correctAnswer: key.displayAnswer,
+            isCorrect: ok,
+            isPartial: cardPartial,
+            statusLabel: ok ? '정답' : (cardPartial ? '부분 정답' : ((valA || valB) ? '오답' : '미응답'))
+          });
+        } else {
+          const val = document.getElementById(`input-${qId}`).value.trim();
+          details.push({
+            number: meta.number,
+            category: meta.category,
+            question: meta.question,
+            userAnswer: val || '(미응답)',
+            correctAnswer: key.displayAnswer,
+            isCorrect: ok,
+            statusLabel: ok ? '정답' : (val ? '오답' : '미응답')
+          });
+        }
+      }
+      for (const qId of ['q9', 'q10', 'q11', 'q12']) {
+        const meta = QUESTION_META[qId];
+        const key = ANSWER_KEY[qId];
+        const userVal = state.answers[qId];
+        const ok = state.lastResults[qId];
+        details.push({
+          number: meta.number,
+          category: meta.category,
+          question: meta.question,
+          userAnswer: userVal ? RIGHT_LABELS[userVal] : '(미응답)',
+          correctAnswer: RIGHT_LABELS[key.answer],
+          isCorrect: ok,
+          statusLabel: ok ? '정답' : (userVal ? '오답' : '미응답')
+        });
+      }
+
+      const checkedComps = Array.from(document.querySelectorAll('.comp-table input[type="checkbox"]:checked'))
+        .map(cb => cb.parentElement.textContent.trim());
+
+      const payload = {
+        studentId: state.studentId,
+        studentName: state.studentName,
+        scorePercent: Math.round((totalCorrect / 12) * 100),
+        correctCount: totalCorrect,
+        totalCount: 12,
+        sectionScores: sectionScores,
+        details: details,
+        competencies: checkedComps,
+        caseStudy: {
+          essay1: document.getElementById('essay-1').value.trim(),
+          stance: state.selectedStance === 'safety' ? '대중의 안전' : (state.selectedStance === 'freedom' ? '개인의 자유' : ''),
+          essay2: document.getElementById('essay-2').value.trim(),
+          essay3: document.getElementById('essay-3').value.trim(),
+          essay4: document.getElementById('essay-4').value.trim(),
+          limeChoice: state.limeChoice
+        }
+      };
+      state.lastPayload = payload;
+
+      // Scroll smoothly to result banner
+      document.getElementById('resultBanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return payload;
+    }
+
+    async function submitAndGrade() {
+      if (!validateStudentInfo()) return;
+      const payload = gradeAll();
+      await sendToGoogleSheet(payload);
+    }
+
+    async function sendToGoogleSheet(payload) {
+      const box = document.getElementById('submitStatusBox');
+      const btn = document.getElementById('btnGradeAll');
+
+      const isConfigured = APPS_SCRIPT_URL &&
+        APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/') &&
+        !APPS_SCRIPT_URL.includes('여기에_배포한_웹앱_URL');
+
+      if (!isConfigured) {
+        box.className = 'submit-status-box show warning';
+        box.innerHTML = `
+          <div>
+            <strong>ℹ️ 자동 채점은 완료되었습니다! (${payload.studentId} ${payload.studentName})</strong><br />
+            구글 드라이브 <code>work1203</code> 폴더에 학생별 시트를 자동 생성하려면,
+            <code>apps_script_Code.gs</code>를 웹 앱으로 배포한 뒤 이 파일의 <code>APPS_SCRIPT_URL</code>에 URL을 입력해 주세요.
+          </div>
+        `;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ 시트 생성 및 제출 중...';
+      box.className = 'submit-status-box show pending';
+      box.innerHTML = `<div>⏳ <strong>${payload.studentId} ${payload.studentName}</strong> 학생의 채점 결과를 구글 드라이브 <code>work1203</code> 폴더에 저장하는 중입니다...</div>`;
+
+      try {
+        // text/plain을 사용하여 GitHub Pages -> Apps Script 요청 시 CORS preflight(OPTIONS) 우회
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        if (data && data.ok) {
+          const linkHtml = data.fileUrl
+            ? `<a href="${data.fileUrl}" target="_blank" rel="noopener">📄 생성된 구글 시트 열기</a>`
+            : '';
+          box.className = 'submit-status-box show success';
+          box.innerHTML = `
+            <div>
+              <strong>✅ 구글 드라이브 저장 완료!</strong>
+              <code>work1203/${data.fileName}</code> (${data.attemptCount || 1}차 제출)
+            </div>
+            ${linkHtml}
+          `;
+        } else {
+          throw new Error((data && data.error) ? data.error : 'Apps Script 저장 응답 오류');
+        }
+      } catch (err) {
+        box.className = 'submit-status-box show error';
+        box.innerHTML = `
+          <div>
+            <strong>❌ 구글 드라이브 전송 중 오류가 발생했습니다.</strong> (${err.message || '네트워크 오류'})<br />
+            Apps Script 웹 앱 배포 설정에서 액세스 권한이 <strong>‘모든 사용자’</strong>인지 확인해 주세요.
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="retrySubmitToSheet()">🔄 다시 전송</button>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 제출하기 (자동 채점)';
+      }
+    }
+
+    function retrySubmitToSheet() {
+      if (state.lastPayload) {
+        sendToGoogleSheet(state.lastPayload);
+      }
+    }
+
+    function showFeedback(qId, type, title, desc) {
+      const fb = document.getElementById(`fb-${qId}`);
+      const icon = type === 'correct' ? '✅' : (type === 'partial' ? '⚠️' : '❌');
+      fb.className = `feedback show ${type}`;
+      fb.innerHTML = `<div class="feedback-title">${icon} ${title}</div><div>${desc}</div>`;
+    }
+
+    function renderResultBanner(totalCorrect, sectionScores) {
+      const banner = document.getElementById('resultBanner');
+      banner.classList.add('visible');
+
+      const pct = Math.round((totalCorrect / 12) * 100);
+      document.getElementById('scorePercent').textContent = `${pct}점`;
+      document.getElementById('scoreFraction').textContent = `${totalCorrect} / 12 정답`;
+
+      const ring = document.getElementById('scoreRingFg');
+      const circumference = 2 * Math.PI * 46; // ~289.02
+      ring.style.strokeDasharray = circumference;
+      ring.style.strokeDashoffset = circumference * (1 - totalCorrect / 12);
+      ring.style.stroke = pct >= 80 ? '#059669' : (pct >= 50 ? '#2563eb' : '#dc2626');
+
+      let title = '';
+      let desc = '';
+      if (totalCorrect === 12) {
+        title = '🎉 완벽합니다! 단원 핵심 개념을 모두 마스터했어요.';
+        desc = 'Ⅲ. 인공지능의 사회적 영향 단원 정리 12문항을 모두 정확히 해결했습니다. 상단 두 번째 탭의 윤리 사례 토론 활동도 확인해 보세요.';
+      } else if (totalCorrect >= 9) {
+        title = '👏 아주 잘했어요! 거의 모든 개념을 정확히 이해했습니다.';
+        desc = '틀린 문항의 교과서 해설을 확인하고 ‘오답만 다시 풀기’로 100점에 도전해 보세요.';
+      } else if (totalCorrect >= 6) {
+        title = '💪 좋은 출발이에요! 헷갈린 개념을 한 번 더 정리해 봅시다.';
+        desc = '빈칸 채우기나 선 긋기에서 틀린 개념을 확인한 뒤 오답만 다시 풀어 보세요.';
+      } else {
+        title = '📘 개념 복습이 필요해요! 해설과 힌트를 활용해 다시 도전해 보세요.';
+        desc = '각 문항 아래의 교과서 정답 및 해설을 천천히 읽고, 보기 단어장과 초성 힌트를 참고해 다시 풀어 보세요.';
+      }
+
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultDesc').textContent = desc;
+
+      const grid = document.getElementById('breakdownGrid');
+      grid.innerHTML = Object.values(sectionScores).map(s => `
+        <div class="breakdown-pill">
+          <span>${s.label}</span>
+          <strong style="color:${s.ok === s.total ? 'var(--success)' : 'var(--text)'}">${s.ok} / ${s.total}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('btnRetryWrong').style.display = totalCorrect === 12 ? 'none' : 'inline-flex';
+    }
+
+    function retryWrongOnly() {
+      // Lock correct questions, clear wrong ones
+      for (const qId of Object.keys(ANSWER_KEY)) {
+        if (state.lastResults[qId] === true) {
+          state.lockedCorrect[qId] = true;
+          lockQuestionInputs(qId, true);
+        } else {
+          state.lockedCorrect[qId] = false;
+          state.lastResults[qId] = undefined;
+          lockQuestionInputs(qId, false);
+          if (qId === 'q7') {
+            state.answers.q7a = '';
+            state.answers.q7b = '';
+            const a = document.getElementById('input-q7a');
+            const b = document.getElementById('input-q7b');
+            a.value = ''; b.value = '';
+            a.classList.remove('input-correct', 'input-wrong');
+            b.classList.remove('input-correct', 'input-wrong');
+            clearQuestionGradeUI('q7');
+          } else if (['q5', 'q6', 'q8'].includes(qId)) {
+            state.answers[qId] = '';
+            const inp = document.getElementById(`input-${qId}`);
+            inp.value = '';
+            inp.classList.remove('input-correct', 'input-wrong');
+            clearQuestionGradeUI(qId);
+          } else if (['q1', 'q2'].includes(qId)) {
+            state.answers[qId] = null;
+            document.querySelectorAll(`.ox-btn[data-q="${qId}"]`).forEach(b => b.classList.remove('selected', 'correct-highlight', 'wrong-highlight'));
+            clearQuestionGradeUI(qId);
+          } else if (['q3', 'q4'].includes(qId)) {
+            state.answers[qId] = null;
+            document.querySelectorAll(`.choice-btn[data-q="${qId}"]`).forEach(b => b.classList.remove('selected', 'correct-highlight', 'wrong-highlight'));
+            clearQuestionGradeUI(qId);
+          } else {
+            state.answers[qId] = null;
+          }
+        }
+      }
+
+      document.getElementById('matchFeedbackList').classList.remove('show');
+      renderMatchUI();
+      updateProgress();
+      saveState();
+
+      // Scroll to first unlocked question
+      const firstWrong = Object.keys(ANSWER_KEY).find(q => !state.lockedCorrect[q]);
+      if (firstWrong) {
+        const el = document.getElementById(`card-${firstWrong}`) || document.getElementById(`left-${firstWrong}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function lockQuestionInputs(qId, locked) {
+      if (['q1', 'q2'].includes(qId)) {
+        document.querySelectorAll(`.ox-btn[data-q="${qId}"]`).forEach(b => b.disabled = locked);
+      } else if (['q3', 'q4'].includes(qId)) {
+        document.querySelectorAll(`.choice-btn[data-q="${qId}"]`).forEach(b => b.disabled = locked);
+      } else if (qId === 'q7') {
+        document.getElementById('input-q7a').disabled = locked;
+        document.getElementById('input-q7b').disabled = locked;
+      } else if (['q5', 'q6', 'q8'].includes(qId)) {
+        document.getElementById(`input-${qId}`).disabled = locked;
+      }
+    }
+
+    function resetQuiz() {
+      state.studentId = '';
+      state.studentName = '';
+      document.getElementById('studentId').value = '';
+      document.getElementById('studentName').value = '';
+      document.getElementById('studentId').classList.remove('invalid');
+      document.getElementById('studentName').classList.remove('invalid');
+      document.getElementById('studentInfoCard').classList.remove('has-error');
+      document.getElementById('studentErrorMsg').classList.remove('show');
+
+      state.answers = {
+        q1: null, q2: null, q3: null, q4: null,
+        q5: '', q6: '', q7a: '', q7b: '', q8: '',
+        q9: null, q10: null, q11: null, q12: null
+      };
+      state.lockedCorrect = {};
+      state.selectedLeft = null;
+      state.graded = false;
+      state.lastResults = {};
+
+      for (const qId of Object.keys(ANSWER_KEY)) {
+        lockQuestionInputs(qId, false);
+        clearQuestionGradeUI(qId);
+      }
+
+      document.querySelectorAll('.ox-btn, .choice-btn').forEach(btn => {
+        btn.classList.remove('selected', 'correct-highlight', 'wrong-highlight');
+        btn.disabled = false;
+      });
+
+      ['input-q5', 'input-q6', 'input-q7a', 'input-q7b', 'input-q8'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.disabled = false;
+        el.classList.remove('input-correct', 'input-wrong');
+      });
+
+      document.getElementById('matchFeedbackList').classList.remove('show');
+      document.getElementById('resultBanner').classList.remove('visible');
+      document.getElementById('submitStatusBox').className = 'submit-status-box';
+      document.getElementById('submitStatusBox').innerHTML = '';
+      renderMatchUI();
+      updateProgress();
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    // ==================== COMPETENCY CHECK ====================
+    function updateCompCheck(checkbox) {
+      checkbox.parentElement.classList.toggle('checked', checkbox.checked);
+      const checkedCount = document.querySelectorAll('.comp-table input[type="checkbox"]:checked').length;
+      document.getElementById('compSummary').textContent = `${checkedCount} / 9 역량 체크됨`;
+    }
+
+    // ==================== TAB 2: CASE STUDY & ACTIVITIES ====================
+    function initEssayKeywords() {
+      for (const num of [1, 2, 3, 4]) {
+        renderKeywordChips(num, '');
+      }
+    }
+
+    function checkEssayKeywords(num) {
+      const text = document.getElementById(`essay-${num}`).value;
+      renderKeywordChips(num, text);
+    }
+
+    function renderKeywordChips(num, text) {
+      const container = document.getElementById(`kw-${num}`);
+      const kws = ESSAY_KEYWORDS[num];
+      const normText = normalizeKorean(text);
+      let hits = 0;
+
+      const chipsHtml = kws.map(kw => {
+        const matched = normText.includes(normalizeKorean(kw));
+        if (matched) hits++;
+        return `<span class="kw-chip ${matched ? 'hit' : ''}">${matched ? '✓ ' : ''}${kw}</span>`;
+      }).join('');
+
+      container.innerHTML = `<span style="font-size:12px;color:var(--text-subtle);align-self:center;margin-right:4px;">핵심 키워드 포함 (${hits}/${kws.length}):</span>` + chipsHtml;
+    }
+
+    function selectStance(choice) {
+      state.selectedStance = choice;
+      document.getElementById('stance-safety').classList.toggle('selected', choice === 'safety');
+      document.getElementById('stance-freedom').classList.toggle('selected', choice === 'freedom');
+    }
+
+    function toggleModelAnswer(id) {
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    function updateSelfRecommend() {
+      const v1 = document.querySelector('input[name="self1"]:checked')?.value;
+      const v2 = document.querySelector('input[name="self2"]:checked')?.value;
+      const v3 = document.querySelector('input[name="self3"]:checked')?.value;
+      const banner = document.getElementById('recommendBanner');
+      if (!v1 || !v2 || !v3) return;
+
+      banner.classList.add('show');
+      if (v1 === 'yes' && v2 === 'yes' && v3 === 'yes') {
+        banner.style.background = '#f0fdfa';
+        banner.style.borderColor = '#99f6e4';
+        banner.style.color = '#0f766e';
+        banner.innerHTML = '🌟 모든 평가 기준을 달성했습니다! 아래 <strong>161쪽 ‘심화’ 활동 (LIME 설명 가능한 인공지능)</strong>에 도전해 보세요.';
+      } else {
+        banner.style.background = '#fffbeb';
+        banner.style.borderColor = '#fde68a';
+        banner.style.color = '#92400e';
+        banner.innerHTML = '📘 아직 보완할 부분이 있네요! 아래 <strong>161쪽 ‘보충’ 활동 (‘미래의 나’ 예측 인공지능 윤리 문제)</strong>부터 먼저 정리해 보세요.';
+      }
+    }
+
+    function gradeLime(choice, btn) {
+      state.limeChoice = choice;
+      const ok = choice === '투명성';
+      document.querySelectorAll('[data-lime]').forEach(b => {
+        b.classList.remove('correct-highlight', 'wrong-highlight', 'selected');
+      });
+      btn.classList.add(ok ? 'correct-highlight' : 'wrong-highlight');
+
+      const fb = document.getElementById('fb-lime');
+      fb.className = `feedback show ${ok ? 'correct' : 'wrong'}`;
+      fb.innerHTML = ok
+        ? '<div class="feedback-title">✅ 정답입니다! (① 투명성)</div><div>LIME과 같은 설명 가능한 인공지능(XAI) 기법은 인공지능이 어떤 근거로 예측·판단했는지 사람이 이해할 수 있게 보여 주어 <strong>투명성</strong>을 높여 줍니다.</div>'
+        : '<div class="feedback-title">❌ 오답입니다. 정답: ① 투명성</div><div>LIME은 인공지능의 예측 근거(어떤 픽셀/영역에 집중했는지)를 설명해 주는 기법으로, 인공지능 윤리 요소 중 <strong>투명성</strong> 확보에 직접 기여합니다.</div>';
+    }
+
+    // ==================== LOCAL STORAGE PERSISTENCE ====================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentId: state.studentId,
+          studentName: state.studentName,
+          answers: state.answers
+        }));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed) return;
+
+        if (parsed.studentId) {
+          state.studentId = parsed.studentId;
+          document.getElementById('studentId').value = parsed.studentId;
+        }
+        if (parsed.studentName) {
+          state.studentName = parsed.studentName;
+          document.getElementById('studentName').value = parsed.studentName;
+        }
+        if (!parsed.answers) return;
+
+        Object.assign(state.answers, parsed.answers);
+
+        for (const qId of ['q1', 'q2']) {
+          if (state.answers[qId]) {
+            document.querySelectorAll(`.ox-btn[data-q="${qId}"]`).forEach(b => {
+              if (b.dataset.val === state.answers[qId]) b.classList.add('selected');
+            });
+          }
+        }
+        for (const qId of ['q3', 'q4']) {
+          if (state.answers[qId]) {
+            document.querySelectorAll(`.choice-btn[data-q="${qId}"]`).forEach(b => {
+              if (b.dataset.val === state.answers[qId]) b.classList.add('selected');
+            });
+          }
+        }
+        document.getElementById('input-q5').value = state.answers.q5 || '';
+        document.getElementById('input-q6').value = state.answers.q6 || '';
+        document.getElementById('input-q7a').value = state.answers.q7a || '';
+        document.getElementById('input-q7b').value = state.answers.q7b || '';
+        document.getElementById('input-q8').value = state.answers.q8 || '';
+      } catch (_) {}
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initEssayKeywords();
+      renderMatchUI();
+      updateProgress();
+
+      const board = document.getElementById('matchBoard');
+      if (window.ResizeObserver && board) {
+        new ResizeObserver(() => drawMatchLines()).observe(board);
+      }
+      window.addEventListener('resize', drawMatchLines);
+    });
+  </script>
+</body>
+</html>
